@@ -1,0 +1,15 @@
+# WAJIB: Jangan pernah upload file rahasia / API key / password
+.env
+.env.*
+*.key
+secrets.json
+
+# Folder bawaan sistem & dependensi yang ukurannya besar
+node_modules/
+vendor/
+.DS_Store
+Thumbs.db
+
+# File cache & log sementara
+*.log
+storage/*.key
