@@ -1,0 +1,81 @@
+{
+  "project": {
+    "name": "projects/10833525014615610625",
+    "title": "Portal Kemahasiswaan",
+    "visibility": "PRIVATE",
+    "createTime": "2026-12-25T05:21:11.653291Z",
+    "updateTime": "2026-12-26T01:55:11.253510Z",
+    "projectType": "DESIGN_V2",
+    "origin": "WEB",
+    "designTheme": {},
+    "metadata": {
+      "userRole": "OWNER"
+    },
+    "sharingSettings": {
+      "accessType": "RESTRICTED"
+    },
+    "dataBoundary": "CONSUMER_3P",
+    "thumbnailScreenshot": {
+      "name": "projects/10833525014615610625/files/217386079893710897",
+      "downloadUrl": "https://lh3.googleusercontent.com/aida/ALJJyrA0AcE0902umm8jfTiW_iOJNKxsEwA6mq6PFqNtOHmbNIyy33Zcn_EJhKAtHql1XdbB1EU-dvxjzPqMX6KVrt38y-4FO19ar0jHRah9njfL6eyXwAdwf-D8rb1Zkd7hhQ6AucXJxkCQbxKZyXFu-HVTomrp4wNTmImQ5ta9EPt31QSvGZV5uJlNR6AORRwsHlJaM2wkSdJALxhoSE8Hp3o0vjLW12y9vFV2lomEjfFI"
+    },
+    "screenInstances": [
+      {
+        "id": "node_2141977249338636005",
+        "width": 960,
+        "height": 1440,
+        "label": "Portal Kemahasiswaan Poliban — Design System",
+        "sourceAsset": "assets/canvas_node_node_2141977249338636005",
+        "type": "DESIGN_SYSTEM_INSTANCE"
+      },
+      {
+        "id": "node_6513468471158477479",
+        "sourceScreen": "projects/10833525014615610625/screens/node_6513468471158477479",
+        "x": 1060,
+        "width": 1366,
+        "height": 4855,
+        "label": "Portal Kemahasiswaan Poliban (Desktop 1366px)",
+        "type": "SCREEN_INSTANCE"
+      },
+      {
+        "id": "node_15336117765171596665",
+        "sourceScreen": "projects/10833525014615610625/screens/node_15336117765171596665",
+        "x": 2526,
+        "width": 390,
+        "height": 8341,
+        "label": "Portal Kemahasiswaan Poliban (Mobile)",
+        "type": "SCREEN_INSTANCE"
+      }
+    ]
+  },
+  "screens": [
+    {
+      "name": "projects/10833525014615610625/screens/node_6513468471158477479",
+      "title": "Portal Kemahasiswaan Poliban (Desktop 1366px)",
+      "screenshot": {},
+      "htmlCode": {
+        "name": "projects/10833525014615610625/files/node_6513468471158477479",
+        "mimeType": "text/html"
+      },
+      "width": "1366",
+      "height": "4855",
+      "deviceType": "DESKTOP",
+      "screenType": "DESIGN",
+      "localFile": "design/desktop-1366.html"
+    },
+    {
+      "name": "projects/10833525014615610625/screens/node_15336117765171596665",
+      "title": "Portal Kemahasiswaan Poliban (Mobile)",
+      "screenshot": {},
+      "htmlCode": {
+        "name": "projects/10833525014615610625/files/node_15336117765171596665",
+        "mimeType": "text/html"
+      },
+      "width": "390",
+      "height": "8341",
+      "deviceType": "MOBILE",
+      "screenType": "DESIGN",
+      "localFile": "design/mobile-390.html"
+    }
+  ]
+}
