@@ -18,3 +18,8 @@ storage/*.key
 /node_modules
 .env
 /storage/*.key
+/vendor
+/node_modules
+/public/build
+/.vercel
+.env
