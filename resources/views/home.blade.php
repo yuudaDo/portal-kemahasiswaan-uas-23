@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
@@ -66,6 +66,55 @@
   </style>
 </head>
 <body class="bg-background text-on-background font-body antialiased overflow-x-hidden" x-data="portalApp()" x-effect="document.body.style.overflow = (selectedUkm || selectedNews) ? 'hidden' : ''" x-cloak>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-6 h-16 lg:h-20 flex items-center justify-between gap-4">
+      <a href="#beranda" class="flex items-center gap-2.5 shrink-0 min-w-0">
+        <div class="w-10 h-10 rounded-lg bg-navy text-amber flex items-center justify-center shrink-0">
+          <span class="inline-flex" aria-hidden="true" x-html="icon('school','w-5 h-5')"></span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-title text-sm sm:text-base font-bold text-navy leading-tight truncate">Portal Kemahasiswaan</span>
+          <span class="font-label text-xs font-semibold text-outline truncate">Poliban</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi Utama" class="hidden lg:flex items-center gap-6">
+        <a href="#beranda" class="font-label text-sm font-semibold text-navy hover:text-secondary transition-colors">Beranda</a>
+        <a href="#sambutan" class="font-label text-sm font-semibold text-on-surface-variant hover:text-navy transition-colors">Tentang</a>
+        <a href="#berita" class="font-label text-sm font-semibold text-on-surface-variant hover:text-navy transition-colors">Berita</a>
+        <a href="#ukm" class="font-label text-sm font-semibold text-on-surface-variant hover:text-navy transition-colors">UKM</a>
+        <a href="#agenda" class="font-label text-sm font-semibold text-on-surface-variant hover:text-navy transition-colors">Agenda</a>
+        <a href="#fasilitas" class="font-label text-sm font-semibold text-on-surface-variant hover:text-navy transition-colors">Fasilitas</a>
+        <a href="{{ route('modul.public') }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary-container text-navy font-label text-sm font-semibold hover:bg-amber hover:text-on-amber transition-colors">
+          <span>Modul UKM</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="{{ route('login') }}" class="hidden lg:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-primary text-on-primary text-sm font-label font-semibold hover:opacity-90 transition">
+          Masuk Admin
+        </a>
+        <button type="button" @@click="mobileMenu = !mobileMenu" :aria-expanded="mobileMenu.toString()" aria-controls="mobile-nav-drawer" aria-label="Buka menu navigasi" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-outline-variant bg-surface text-navy hover:bg-surface-container-low transition">
+          <span class="inline-flex" aria-hidden="true" x-html="icon(mobileMenu ? 'close' : 'menu', 'w-5 h-5')"></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav-drawer" x-show="mobileMenu" x-transition class="lg:hidden bg-surface border-t border-outline-variant px-4 py-3">
+      <nav aria-label="Navigasi Mobile" class="flex flex-col gap-1">
+        <a href="#beranda" @@click="mobileMenu = false" class="py-2 font-label text-sm font-semibold text-navy">Beranda</a>
+        <a href="#sambutan" @@click="mobileMenu = false" class="py-2 font-label text-sm font-semibold text-on-surface-variant">Tentang</a>
+        <a href="#berita" @@click="mobileMenu = false" class="py-2 font-label text-sm font-semibold text-on-surface-variant">Berita</a>
+        <a href="#ukm" @@click="mobileMenu = false" class="py-2 font-label text-sm font-semibold text-on-surface-variant">UKM</a>
+        <a href="#agenda" @@click="mobileMenu = false" class="py-2 font-label text-sm font-semibold text-on-surface-variant">Agenda</a>
+        <a href="#fasilitas" @@click="mobileMenu = false" class="py-2 font-label text-sm font-semibold text-on-surface-variant">Fasilitas</a>
+        <a href="{{ route('modul.public') }}" class="mt-1 inline-flex items-center justify-center px-4 py-2 rounded-lg bg-primary-container text-navy font-label text-sm font-semibold">Modul UKM</a>
+        <a href="{{ route('login') }}" class="mt-1 inline-flex items-center justify-center px-4 py-2 rounded-lg bg-primary text-on-primary font-label text-sm font-semibold">Masuk Admin</a>
+      </nav>
+    </div>
+  </header>
 
   <!-- HERO -->
   <section id="beranda" class="bg-navy text-on-navy relative overflow-hidden">
@@ -616,6 +665,7 @@
         call: '<path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.1 10a16 16 0 0 0 5.9 5.9l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9Z"/>',
         language: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 4 9 15 15 0 0 1-4 9 15 15 0 0 1-4-9 15 15 0 0 1 4-9Z"/>',
         close: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+        menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
         contact_mail: '<rect x="2" y="5" width="14" height="14" rx="2"/><path d="m2 7 7 5 7-5"/><path d="M20 9v6"/><path d="M17 12h6"/>',
         calendar_today: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
         smart_toy: '<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M9 7V4h6v3"/><circle cx="9" cy="13" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.2" fill="currentColor" stroke="none"/><path d="M9 17h6"/><path d="M12 2v2"/>',
