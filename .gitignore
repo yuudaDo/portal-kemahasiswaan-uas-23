@@ -13,3 +13,8 @@ Thumbs.db
 # File cache & log sementara
 *.log
 storage/*.key
+
+/vendor
+/node_modules
+.env
+/storage/*.key
