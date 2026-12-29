@@ -314,6 +314,74 @@
     </div>
   </section>
 
+  <!-- PROGRAM UNGGULAN & JADWAL LATIHAN UKM -->
+  <section id="program-ukm" class="bg-surface-container py-14 sm:py-16 lg:py-20 border-t border-outline-variant">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div class="max-w-2xl">
+          <p class="font-label text-sm font-semibold text-secondary tracking-wide uppercase mb-2">Modul Khusus UKM</p>
+          <h2 class="font-headline text-2xl sm:text-3xl lg:text-[32px] lg:leading-[40px] font-bold text-navy text-balance">Program Unggulan &amp; Jadwal Latihan UKM</h2>
+          <p class="mt-3 text-on-surface-variant leading-relaxed">Ringkasan program unggulan, jadwal dan lokasi latihan, prestasi terbaik, serta status rekrutmen terbaru UKM Poliban.</p>
+        </div>
+        <a href="{{ route('modul.public') }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary text-sm font-label font-semibold hover:opacity-90 transition shadow-sm self-start lg:self-auto shrink-0">
+          <span>Lihat Semua &amp; Cari</span>
+          <span class="inline-flex" aria-hidden="true" x-html="icon('arrow_forward','w-[18px] h-[18px]')"></span>
+        </a>
+      </div>
+
+      @if ($ukmPrograms->isEmpty())
+        <div class="bg-surface border border-dashed border-outline/40 rounded-xl p-8 text-center">
+          <p class="font-title text-navy font-semibold">Belum ada data program unggulan UKM.</p>
+          <p class="text-sm text-on-surface-variant mt-1">Data program unggulan UKM akan tampil di sini setelah ditambahkan oleh admin.</p>
+        </div>
+      @else
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+          @foreach ($ukmPrograms as $program)
+            <article class="bg-surface rounded-xl border border-outline/25 shadow-card overflow-hidden flex flex-col h-full hover:border-navy/40 transition-colors">
+              <div class="p-5 flex flex-col gap-4 flex-1">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-navy border border-outline-variant/60 text-[11px] font-label font-semibold">
+                    {{ $program->kategori }}
+                  </span>
+                  <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-label font-semibold {{ $program->status_rekrutmen === 'Buka' ? 'bg-success text-on-success' : 'bg-surface-container-high text-navy border border-outline/30' }}">
+                    Rekrutmen: {{ $program->status_rekrutmen }}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 class="font-title text-lg font-semibold text-navy leading-snug break-words">{{ $program->nama_ukm }}</h3>
+                </div>
+
+                <div class="rounded-lg bg-surface-container-low border border-outline-variant/80 p-3.5">
+                  <p class="text-[11px] font-label font-semibold uppercase tracking-wide text-secondary">Program Unggulan</p>
+                  <p class="text-sm text-navy font-medium mt-1 leading-relaxed break-words">{{ $program->program_unggulan }}</p>
+                </div>
+
+                <div class="space-y-2 text-sm text-on-surface-variant">
+                  <div class="flex items-start gap-2 min-w-0">
+                    <span class="text-secondary shrink-0 mt-0.5 inline-flex" aria-hidden="true" x-html="icon('schedule','w-[18px] h-[18px]')"></span>
+                    <span class="break-words"><strong class="font-label text-navy">Jadwal:</strong> {{ $program->jadwal_latihan }}</span>
+                  </div>
+                  <div class="flex items-start gap-2 min-w-0">
+                    <span class="text-secondary shrink-0 mt-0.5 inline-flex" aria-hidden="true" x-html="icon('location_on','w-[18px] h-[18px]')"></span>
+                    <span class="break-words"><strong class="font-label text-navy">Lokasi:</strong> {{ $program->lokasi_latihan }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-5 py-4 bg-surface-container-low border-t border-outline-variant mt-auto">
+                <p class="text-[11px] font-label font-semibold uppercase tracking-wide text-outline mb-1">Prestasi Terbaik</p>
+                <p class="text-xs sm:text-sm text-on-surface-variant leading-relaxed break-words">
+                  {{ $program->prestasi_terbaik ?: 'Belum ada catatan prestasi terbaik.' }}
+                </p>
+              </div>
+            </article>
+          @endforeach
+        </div>
+      @endif
+    </div>
+  </section>
+
   <!-- BERITA & PENGUMUMAN -->
   <section id="berita" class="bg-background py-14 sm:py-16 lg:py-20 border-y border-outline-variant">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-6">

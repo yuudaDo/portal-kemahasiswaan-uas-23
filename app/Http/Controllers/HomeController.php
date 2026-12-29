@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Club;
 use App\Models\ClubEvent;
+use App\Models\UkmProgram;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -43,9 +44,12 @@ class HomeController extends Controller
             ->orderBy('club_events.id')
             ->get();
 
+        $ukmPrograms = UkmProgram::latest()->take(6)->get();
+
         return view('home', [
             'clubs' => $clubs,
             'events' => $events,
+            'ukmPrograms' => $ukmPrograms,
         ]);
     }
 }
